@@ -64,7 +64,7 @@ if(isImage){
    const payload={destination:{kind:'character'},nativeSection:fixture(crypto.randomUUID(),++seq)};
    const result=await sender.sendContribution('contribution.apply',payload);
    status('Send result: '+result.status);
-  }catch(e){status('Send rejected: '+e.message);}
+  }catch(e){status(e.message==='SLOT_FULL'?'Send rejected: SLOT_FULL (all 5 Character slots occupied)':'Send rejected: '+e.message);}
   finally{const ok=sender?.state==='ready';$('send').disabled=!ok;$('invalid').disabled=!ok;}
  }
  $('send').onclick=()=>void send();$('invalid').onclick=()=>void send();
